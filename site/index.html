@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Révision Programmation Fonctionnelle</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="logo">FuncProg<span class="highlight">.Review</span></div>
+            <div class="nav-links">
+                <button onclick="navigateTo('landing')" class="nav-btn active" data-target="landing">Accueil</button>
+                <button onclick="navigateTo('synthesis')" class="nav-btn" data-target="synthesis">Synthèse</button>
+                <button onclick="navigateTo('quiz')" class="nav-btn" data-target="quiz">QCM</button>
+                <button onclick="navigateTo('exercises')" class="nav-btn" data-target="exercises">Entraînement</button>
+            </div>
+        </nav>
+
+        <!-- Sections -->
+        <main>
+            <!-- Landing Section -->
+            <section id="landing" class="view active">
+                <div class="hero-content">
+                    <h1>Maîtrisez la <br><span class="gradient-text">Programmation Fonctionnelle</span></h1>
+                    <p class="subtitle">Changez de paradigme. Passez de l'impératif à la transformation de données.</p>
+                    <div class="cta-group">
+                        <button onclick="navigateTo('synthesis')" class="btn primary">
+                            <i class="fa-solid fa-book-open"></i> Réviser le Cours
+                        </button>
+                        <button onclick="navigateTo('quiz')" class="btn secondary">
+                            <i class="fa-solid fa-gamepad"></i> Lancer le Quiz
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="code-card floating">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <pre><code><span class="kwd">let</span> <span class="fn">sum</span> <span class="var">list</span> =
+  <span class="mod">List</span>.fold (<span class="kwd">fun</span> acc x -> acc + x) <span class="num">0</span> <span class="var">list</span></code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Synthesis Section -->
+            <section id="synthesis" class="view">
+                <div class="container">
+                    <h2 class="section-title">Synthèse du Cours</h2>
+                    <div class="course-layout">
+                        <div id="course-nav" class="course-sidebar">
+                            <!-- Tabs injected via JS -->
+                        </div>
+                        <div id="course-display" class="course-main">
+                            <!-- Active Content injected via JS -->
+                            <div class="placeholder-text">Sélectionnez un sujet pour commencer la révision.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="view">
+                <div class="container small">
+                    <div id="quiz-setup" class="quiz-state active">
+                        <h2 class="section-title">Prêt à tester vos connaissances ?</h2>
+                        <div class="difficulty-selector">
+                            <button onclick="startQuiz('easy')" class="diff-card green">
+                                <i class="fa-solid fa-seedling"></i>
+                                <h3>Débutant</h3>
+                                <p>Définitions et concepts de base</p>
+                            </button>
+                            <button onclick="startQuiz('medium')" class="diff-card yellow">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <h3>Intermédiaire</h3>
+                                <p>Compréhension du map, filter, fold</p>
+                            </button>
+                            <button onclick="startQuiz('hard')" class="diff-card red">
+                                <i class="fa-solid fa-fire"></i>
+                                <h3>Expert</h3>
+                                <p>Inférence de types et analyse de code</p>
+                            </button>
+                            <button onclick="startQuiz('all')" class="diff-card purple" style="grid-column: 1 / -1;">
+                                <i class="fa-solid fa-trophy"></i>
+                                <h3>Grand Chelem</h3>
+                                <p>Toutes difficultés (20 questions)</p>
+                            </button>
+                        </div>
+                        <div class="rules">
+                            <p><i class="fa-solid fa-triangle-exclamation"></i> Attention : Points négatifs pour les
+                                mauvaises réponses !</p>
+                        </div>
+                    </div>
+
+                    <div id="quiz-run" class="quiz-state">
+                        <div class="quiz-header">
+                            <div class="header-info">
+                                <span id="question-counter" class="counter-text">Question 1/20</span>
+                                <div class="score-board">Score: <span id="current-score">0</span></div>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div id="question-container" class="question-card">
+                            <!-- Question injected via JS -->
+                        </div>
+                    </div>
+
+                    <div id="quiz-result" class="quiz-state">
+                        <h2>Résultat Final</h2>
+                        <div class="score-circle">
+                            <span id="final-score">0</span>
+                        </div>
+                        <p id="feedback-message">Pas mal !</p>
+                        <button onclick="resetQuiz()" class="btn primary">Recommencer</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercises Section (Type Gym) -->
+            <section id="exercises" class="view">
+                <div class="container">
+                    <h2 class="section-title">Atelier de Code (TP) 🛠️</h2>
+
+                    <div class="workbench-layout">
+                        <!-- Sidebar List -->
+                        <div class="sidebar">
+                            <h3>Exercices Disponibles</h3>
+                            <div id="tp-list" class="tp-list-container">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Main Editor Area -->
+                        <div class="workbench-main">
+                            <div class="tp-header">
+                                <h2 id="tp-title">Sélectionnez un exercice</h2>
+                                <span id="tp-difficulty" class="badge"></span>
+                            </div>
+
+                            <div id="tp-desc" class="tp-instructions">
+                                <p class="placeholder-text">Cliquez sur un exercice à gauche pour commencer.</p>
+                            </div>
+
+                            <div class="editor-area">
+                                <textarea id="code-editor" class="code-input" spellcheck="false"
+                                    placeholder="// Le code F# s'écrit ici..."></textarea>
+                            </div>
+
+                            <div class="tp-actions">
+                                <button onclick="toggleSolution()" class="btn secondary">
+                                    <i class="fa-solid fa-eye"></i> Voir/Cacher la solution
+                                </button>
+                            </div>
+
+                            <div id="tp-solution" class="solution-block hidden">
+                                <h4>Solution Suggérée :</h4>
+                                <pre><code id="solution-code" class="language-fsharp"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Data and Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
